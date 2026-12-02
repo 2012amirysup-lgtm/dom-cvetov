@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Дом Цветов в Кушнаренково. Свежие цветы, авторские букеты и гелиевые шары с доставкой за 40 минут.">
+    <title>Дом Цветов | Кушнаренково — Доставка свежих цветов</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-primary: #FAF8F5;
+            --bg-secondary: #FFFFFF;
+            --bg-tertiary: #F3EFEA;
+            --text-primary: #1F2421;
+            --text-secondary: #5E6661;
+            --accent-primary: #4A6B57;
+            --accent-primary-hover: #385343;
+            --accent-secondary: #D99B9E;
+            --accent-gold: #C5A059;
+            --border-light: #E8E4DF;
+            --shadow-soft: 0 4px 20px rgba(31, 36, 33, 0.06);
+            --shadow-medium: 0 8px 32px rgba(31, 36, 33, 0.1);
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --container-width: 1280px;
+            --header-height: 80px;
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body { font-family: var(--font-body); background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; line-height: 1.2; color: var(--text-primary); }
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+        h2 { font-size: clamp(2rem, 4vw, 3rem); }
+        h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+        p { color: var(--text-secondary); font-size: 1rem; margin-bottom: 1rem; }
+        a { text-decoration: none; color: inherit; transition: color var(--transition-fast); }
+        img { max-width: 100%; height: auto; display: block; object-fit: cover; }
+        button { font-family: var(--font-body); cursor: pointer; border: none; outline: none; background: none; transition: all var(--transition-base); }
+        ul { list-style: none; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-tertiary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 4px; }
+
+        .container { width: 100%; max-width: var(--container-width); margin: 0 auto; padding: 0 24px; }
+        .section { padding: 80px 0; }
+        .section-title { text-align: center; margin-bottom: 48px; position: relative; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 3px; background: var(--accent-gold); margin: 16px auto 0; border-radius: 2px; }
+        .section-title span { color: var(--accent-secondary); font-style: italic; font-weight: 600; }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 32px; border-radius: var(--radius-md); font-weight: 600; font-size: 0.95rem; transition: all var(--transition-base); text-decoration: none; }
+        .btn-primary { background-color: var(--accent-primary); color: #FFFFFF; box-shadow: 0 4px 12px rgba(74, 107, 87, 0.3); }
+        .btn-primary:hover { background-color: var(--accent-primary-hover); transform: translateY(-2px); }
+        .btn-primary:disabled { background-color: var(--text-secondary); cursor: not-allowed; transform: none; box-shadow: none; opacity: 0.7; }
+        .btn-secondary { background-color: transparent; color: var(--accent-primary); border: 2px solid var(--accent-primary); }
+        .btn-secondary:hover { background-color: var(--accent-primary); color: #FFFFFF; }
+
+        /* HEADER */
+        .header { position: fixed; top: 0; left: 0; width: 100%; height: var(--header-height); z-index: 1000; transition: all var(--transition-base); background: transparent; }
+        .header.scrolled { background: rgba(250, 248, 245, 0.95); backdrop-filter: blur(12px); box-shadow: var(--shadow-soft); height: 70px; }
+        .header__inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+        .logo { display: flex; align-items: center; gap: 12px; font-family: var(--font-heading); font-size: 1.8rem; font-weight: 700; }
+        .logo i { color: var(--accent-secondary); }
+        .nav { display: flex; align-items: center; gap: 32px; }
+        .nav__link { font-size: 0.9rem; font-weight: 500; position: relative; }
+        .nav__link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent-primary); transition: width var(--transition-base); }
+        .nav__link:hover::after { width: 100%; }
+        .header__actions { display: flex; align-items: center; gap: 20px; }
+        .icon-btn { position: relative; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--bg-secondary); box-shadow: var(--shadow-soft); }
+        .icon-btn:hover { background: var(--accent-primary); color: #FFFFFF; }
+        .icon-btn__badge { position: absolute; top: -2px; right: -2px; background: var(--accent-secondary); color: #FFFFFF; font-size: 0.7rem; font-weight: 700; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--bg-primary); display: none; }
+        .icon-btn__badge.visible { display: flex; }
+        .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1001; }
+        .burger span { width: 24px; height: 2px; background: var(--text-primary); transition: all var(--transition-base); }
+
+        /* HERO */
+        .hero { padding-top: calc(var(--header-height) + 40px); padding-bottom: 80px; min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; }
+        .hero__bg-shape { position: absolute; top: -10%; right: -5%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(217, 155, 158, 0.15) 0%, rgba(250, 248, 245, 0) 70%); border-radius: 50%; z-index: 0; animation: float 8s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-20px) scale(1.05); } }
+        .hero__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+        .hero__content { animation: fadeInUp 0.8s ease-out; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .hero__subtitle { display: inline-flex; align-items: center; gap: 8px; background: var(--bg-tertiary); padding: 8px 16px; border-radius: 50px; font-size: 0.85rem; font-weight: 600; color: var(--accent-primary); margin-bottom: 24px; }
+        .hero__title { margin-bottom: 24px; }
+        .hero__title em { color: var(--accent-secondary); font-style: italic; }
+        .hero__buttons { display: flex; gap: 16px; margin-bottom: 40px; flex-wrap: wrap; }
+        .hero__image-wrapper { position: relative; animation: fadeInUp 0.8s ease-out 0.2s backwards; }
+        .hero__image-main { border-radius: var(--radius-xl); box-shadow: var(--shadow-medium); width: 100%; height: 500px; object-fit: cover; }
+
+        /* QUIZ */
+        .quiz { background: var(--bg-tertiary); border-radius: var(--radius-xl); padding: 60px 40px; margin: 0 24px; position: relative; overflow: hidden; }
+        .quiz__header { text-align: center; margin-bottom: 40px; }
+        .quiz__progress-bar { width: 100%; height: 6px; background: var(--border-light); border-radius: 3px; margin-bottom: 40px; overflow: hidden; }
+        .quiz__progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary)); width: 25%; transition: width var(--transition-base); border-radius: 3px; }
+        /* ИСПРАВЛЕНИЕ: Скрываем все шаги по умолчанию */
+        .quiz__step { display: none; animation: fadeInUp 0.4s ease-out; }
+        .quiz__step.active { display: block; }
+        .quiz__question { font-family: var(--font-heading); font-size: 2rem; text-align: center; margin-bottom: 32px; }
+        .quiz__options { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px; }
+        .quiz__option { position: relative; }
+        .quiz__option input { position: absolute; opacity: 0; }
+        .quiz__option label { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 16px; background: var(--bg-secondary); border: 2px solid transparent; border-radius: var(--radius-md); cursor: pointer; transition: all var(--transition-base); text-align: center; box-shadow: var(--shadow-soft); }
+        .quiz__option label i { font-size: 2rem; color: var(--accent-secondary); }
+        .quiz__option input:checked + label { border-color: var(--accent-primary); background: rgba(74, 107, 87, 0.05); }
+        .quiz__option input:checked + label i { color: var(--accent-primary); }
+        .quiz__navigation { display: flex; justify-content: center; gap: 16px; }
+        .quiz__result { display: none; text-align: center; animation: fadeInUp 0.5s ease-out; }
+        .quiz__result.active { display: block; }
+        .quiz__result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin: 32px 0; }
+
+        /* CATALOG */
+        .catalog__controls { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border-light); }
+        .catalog__filters { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-btn { padding: 8px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); background: var(--bg-secondary); border: 1px solid var(--border-light); }
+        .filter-btn:hover, .filter-btn.active { background: var(--accent-primary); color: #FFFFFF; border-color: var(--accent-primary); }
+        .catalog__search-sort { display: flex; gap: 12px; align-items: center; }
+        .search-input { position: relative; }
+        .search-input input { padding: 10px 16px 10px 40px; border: 1px solid var(--border-light); border-radius: var(--radius-md); font-family: var(--font-body); width: 250px; }
+        .search-input i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); }
+        .sort-select { padding: 10px 16px; border: 1px solid var(--border-light); border-radius: var(--radius-md); font-family: var(--font-body); background: var(--bg-secondary); }
+        .catalog__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+        .product-card { background: var(--bg-secondary); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-soft); transition: all var(--transition-base); display: flex; flex-direction: column; }
+        .product-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-medium); }
+        .product-card__image-wrapper { position: relative; padding-top: 120%; overflow: hidden; }
+        .product-card__image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .product-card:hover .product-card__image { transform: scale(1.05); }
+        .product-card__badges { position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 8px; z-index: 2; }
+        .badge { padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #fff; }
+        .badge--hit { background: var(--accent-gold); }
+        .badge--new { background: var(--accent-primary); }
+        .badge--sale { background: var(--accent-secondary); }
+        .product-card__content { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .product-card__category { font-size: 0.8rem; color: var(--accent-primary); font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .product-card__title { font-family: var(--font-heading); font-size: 1.4rem; margin-bottom: 8px; }
+        .product-card__description { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 16px; flex-grow: 1; }
+        .product-card__sizes { display: flex; gap: 8px; margin-bottom: 16px; }
+        .size-btn { flex: 1; padding: 6px; border: 1px solid var(--border-light); border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); background: transparent; }
+        .size-btn:hover, .size-btn.active { border-color: var(--accent-primary); color: var(--accent-primary); background: rgba(74, 107, 87, 0.05); }
+        .product-card__footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+        .product-card__price { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--text-primary); }
+        .add-to-cart-btn { width: 44px; height: 44px; border-radius: 50%; background: var(--accent-primary); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+        .add-to-cart-btn:hover { background: var(--accent-primary-hover); transform: scale(1.1); }
+
+        /* CONSTRUCTOR */
+        .constructor { background: var(--bg-secondary); border-radius: var(--radius-xl); padding: 60px 40px; box-shadow: var(--shadow-medium); }
+        .constructor__grid { display: grid; grid-template-columns: 1fr 350px; gap: 40px; }
+        .constructor__options { display: flex; flex-direction: column; gap: 32px; }
+        .constructor__group-title { font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+        .constructor__group-title i { color: var(--accent-secondary); }
+        .constructor__items { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+        .constructor__item { background: var(--bg-tertiary); border-radius: var(--radius-md); padding: 16px; text-align: center; border: 2px solid transparent; transition: all var(--transition-fast); }
+        .constructor__item.active { border-color: var(--accent-primary); background: rgba(74, 107, 87, 0.05); }
+        .constructor__item img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; margin: 0 auto 12px; }
+        .constructor__item-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+        .constructor__item-price { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 12px; }
+        .counter { display: flex; align-items: center; justify-content: center; gap: 12px; background: var(--bg-secondary); border-radius: var(--radius-sm); padding: 4px; max-width: 120px; margin: 0 auto; }
+        .counter-btn { width: 28px; height: 28px; border-radius: 4px; display: flex; align-items: center; justify-content: center; background: var(--bg-tertiary); font-weight: 700; }
+        .counter-btn:hover { background: var(--accent-primary); color: #FFFFFF; }
+        .counter-value { font-weight: 600; font-size: 1rem; min-width: 20px; text-align: center; }
+        .constructor__summary { background: var(--bg-tertiary); border-radius: var(--radius-lg); padding: 32px; position: sticky; top: 100px; height: fit-content; }
+        .constructor__summary-title { font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 24px; text-align: center; }
+        .summary__row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.95rem; color: var(--text-secondary); }
+        .summary__row.total { margin-top: 24px; padding-top: 16px; border-top: 2px solid var(--border-light); font-size: 1.2rem; font-weight: 700; color: var(--text-primary); }
+        .summary__row.total span:last-child { color: var(--accent-primary); font-family: var(--font-heading); font-size: 1.8rem; }
+        .constructor__summary .btn { width: 100%; margin-top: 24px; }
+
+        /* TEAM */
+        .team__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+        .team-card { display: flex; gap: 24px; background: var(--bg-secondary); padding: 32px; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); align-items: center; }
+        .team-card__avatar { width: 120px; height: 120px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--bg-tertiary); border: 4px solid var(--bg-primary); }
+        .team-card__avatar svg { width: 100%; height: 100%; }
+        .team-card__info h4 { font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 4px; }
+        .team-card__role { color: var(--accent-primary); font-weight: 600; font-size: 0.9rem; margin-bottom: 12px; }
+        .team-card__quote { font-style: italic; color: var(--text-secondary); font-size: 0.95rem; position: relative; padding-left: 16px; border-left: 3px solid var(--accent-secondary); }
+
+        /* DELIVERY & FAQ */
+        .delivery-calc { background: var(--bg-tertiary); border-radius: var(--radius-xl); padding: 60px 40px; text-align: center; max-width: 800px; margin: 0 auto; }
+        .calc__select-wrapper { position: relative; max-width: 500px; margin: 0 auto 24px; }
+        .calc__select-wrapper select { width: 100%; padding: 16px 24px; border: 2px solid var(--border-light); border-radius: var(--radius-md); font-family: var(--font-body); font-size: 1rem; background: var(--bg-secondary); appearance: none; cursor: pointer; }
+        .calc__select-wrapper i { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); pointer-events: none; }
+        .calc__result { background: var(--bg-secondary); padding: 24px; border-radius: var(--radius-md); box-shadow: var(--shadow-soft); display: none; }
+        .calc__result.visible { display: block; animation: fadeInUp 0.4s ease-out; }
+        .calc__result-price { font-family: var(--font-heading); font-size: 2rem; color: var(--accent-primary); font-weight: 700; margin-bottom: 8px; }
+        
+        .faq__list { max-width: 800px; margin: 0 auto; }
+        .faq__item { background: var(--bg-secondary); border-radius: var(--radius-md); margin-bottom: 12px; overflow: hidden; box-shadow: var(--shadow-soft); }
+        .faq__question { width: 100%; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-heading); font-size: 1.2rem; font-weight: 600; text-align: left; background: transparent; }
+        .faq__question i { transition: transform var(--transition-base); color: var(--accent-primary); }
+        .faq__item.active .faq__question i { transform: rotate(180deg); }
+        .faq__answer { max-height: 0; overflow: hidden; transition: max-height var(--transition-base), padding var(--transition-base); padding: 0 24px; }
+        .faq__item.active .faq__answer { max-height: 200px; padding: 0 24px 20px; }
+
+        /* FOOTER */
+        .footer { background: var(--text-primary); color: rgba(255, 255, 255, 0.8); padding: 80px 0 40px; }
+        .footer__grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+        .footer__logo { font-family: var(--font-heading); font-size: 2rem; font-weight: 700; color: #FFFFFF; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+        .footer__logo i { color: var(--accent-secondary); }
+        .footer__desc { color: rgba(255, 255, 255, 0.6); font-size: 0.95rem; margin-bottom: 24px; }
+        .footer__socials { display: flex; gap: 12px; }
+        .social-link { width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; color: #FFFFFF; }
+        .social-link:hover { background: var(--accent-primary); transform: translateY(-4px); }
+        .footer__title { font-family: var(--font-heading); font-size: 1.5rem; color: #FFFFFF; margin-bottom: 24px; }
+        .footer__links { display: flex; flex-direction: column; gap: 12px; }
+        .footer__links a { color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; }
+        .footer__links a:hover { color: var(--accent-secondary); }
+        .branch-tabs { display: flex; gap: 8px; margin-bottom: 24px; }
+        .branch-tab { padding: 8px 16px; background: rgba(255, 255, 255, 0.1); border-radius: var(--radius-sm); color: rgba(255, 255, 255, 0.7); font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+        .branch-tab.active { background: var(--accent-primary); color: #FFFFFF; }
+        .branch-info { display: none; animation: fadeInUp 0.3s ease-out; }
+        .branch-info.active { display: block; }
+        .branch-info__row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; font-size: 0.95rem; }
+        .branch-info__row i { color: var(--accent-secondary); margin-top: 4px; }
+        .footer__bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: rgba(255, 255, 255, 0.5); flex-wrap: wrap; gap: 16px; }
+
+        /* CART & MODAL */
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(31, 36, 33, 0.5); backdrop-filter: blur(4px); z-index: 2000; opacity: 0; visibility: hidden; transition: all var(--transition-base); }
+        .overlay.active { opacity: 1; visibility: visible; }
+        .cart-drawer { position: fixed; top: 0; right: -450px; width: 100%; max-width: 450px; height: 100%; background: var(--bg-secondary); z-index: 2001; box-shadow: -8px 0 32px rgba(0, 0, 0, 0.1); transition: right var(--transition-base); display: flex; flex-direction: column; }
+        .cart-drawer.active { right: 0; }
+        .cart-drawer__header { padding: 24px; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; }
+        .cart-drawer__title { font-family: var(--font-heading); font-size: 1.5rem; }
+        .cart-drawer__close { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); }
+        .cart-drawer__close:hover { background: var(--bg-tertiary); color: var(--text-primary); }
+        .cart-drawer__body { flex-grow: 1; overflow-y: auto; padding: 24px; }
+        .cart-item { display: flex; gap: 16px; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--border-light); }
+        .cart-item__image { width: 80px; height: 80px; border-radius: var(--radius-sm); object-fit: cover; }
+        .cart-item__info { flex-grow: 1; }
+        .cart-item__title { font-weight: 600; margin-bottom: 4px; font-size: 0.95rem; }
+        .cart-item__size { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+        .cart-item__controls { display: flex; align-items: center; justify-content: space-between; }
+        .quantity-control { display: flex; align-items: center; gap: 12px; background: var(--bg-tertiary); border-radius: var(--radius-sm); padding: 4px; }
+        .quantity-btn { width: 28px; height: 28px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+        .quantity-btn:hover { background: var(--bg-secondary); }
+        .quantity-value { font-weight: 600; font-size: 0.9rem; min-width: 20px; text-align: center; }
+        .cart-item__price { font-weight: 700; color: var(--accent-primary); }
+        .cart-item__remove { color: var(--accent-secondary); font-size: 0.85rem; margin-top: 8px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+        .cart-drawer__footer { padding: 24px; border-top: 1px solid var(--border-light); background: var(--bg-tertiary); }
+        .cart-note { width: 100%; padding: 12px; border: 1px solid var(--border-light); border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 0.9rem; margin-bottom: 16px; resize: none; }
+        .cart-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 1.2rem; font-weight: 700; }
+        .cart-total span:last-child { font-family: var(--font-heading); font-size: 1.8rem; color: var(--accent-primary); }
+
+        .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.9); background: var(--bg-secondary); border-radius: var(--radius-lg); padding: 40px; max-width: 600px; width: 90%; max-height: 90vh; overflow-y: auto; z-index: 2002; opacity: 0; visibility: hidden; transition: all var(--transition-base); box-shadow: var(--shadow-medium); }
+        .modal.active { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
+        .modal__close { position: absolute; top: 20px; right: 20px; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); }
+        .modal__close:hover { background: var(--bg-tertiary); color: var(--text-primary); }
+        .modal__title { font-family: var(--font-heading); font-size: 2rem; margin-bottom: 24px; text-align: center; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 16px; border: 1px solid var(--border-light); border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 0.95rem; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent-primary); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .checkout-methods { display: flex; gap: 12px; margin-bottom: 20px; }
+        .checkout-method { flex: 1; padding: 12px; border: 2px solid var(--border-light); border-radius: var(--radius-sm); text-align: center; cursor: pointer; transition: all var(--transition-fast); }
+        .checkout-method.active { border-color: var(--accent-primary); background: rgba(74, 107, 87, 0.05); }
+        .checkout-method i { display: block; font-size: 1.5rem; margin-bottom: 8px; color: var(--accent-primary); }
+
+        .floating-contact { position: fixed; bottom: 32px; right: 32px; width: 60px; height: 60px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 1.8rem; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); z-index: 999; animation: pulse-green 2s infinite; }
+        .floating-contact:hover { transform: scale(1.1); animation: none; }
+        @keyframes pulse-green { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 1024px) {
+            .hero__inner { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+            .hero__buttons { justify-content: center; }
+            .hero__image-main { height: 400px; }
+            .constructor__grid { grid-template-columns: 1fr; }
+            .constructor__summary { position: static; }
+            .footer__grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav { position: fixed; top: 0; left: -100%; width: 80%; height: 100vh; background: var(--bg-secondary); flex-direction: column; padding: 100px 32px 32px; gap: 24px; transition: left var(--transition-base); box-shadow: var(--shadow-medium); z-index: 1000; }
+            .nav.active { left: 0; }
+            .burger { display: flex; }
+            .catalog__controls { flex-direction: column; align-items: stretch; }
+            .catalog__search-sort { flex-direction: column; }
+            .search-input input { width: 100%; }
+            .team__grid { grid-template-columns: 1fr; }
+            .team-card { flex-direction: column; text-align: center; }
+            .team-card__quote { border-left: none; border-top: 3px solid var(--accent-secondary); padding-left: 0; padding-top: 16px; }
+            .footer__grid { grid-template-columns: 1fr; gap: 32px; }
+            .footer__bottom { flex-direction: column; text-align: center; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .section { padding: 60px 0; }
+            .quiz { padding: 40px 20px; margin: 0 16px; }
+            .quiz__options { grid-template-columns: 1fr; }
+            .catalog__grid { grid-template-columns: 1fr; }
+            .floating-contact { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header" id="header">
+        <div class="container header__inner">
+            <a href="#" class="logo"><i class="fa-solid fa-spa"></i> Дом Цветов</a>
+            <nav class="nav" id="nav">
+                <a href="#catalog" class="nav__link">Каталог</a>
+                <a href="#constructor" class="nav__link">Конструктор</a>
+                <a href="#delivery" class="nav__link">Доставка</a>
+                <a href="#reviews" class="nav__link">Отзывы</a>
+                <a href="#contacts" class="nav__link">Контакты</a>
+            </nav>
+            <div class="header__actions">
+                <button class="icon-btn" id="favBtn" aria-label="Избранное"><i class="fa-regular fa-heart"></i><span class="icon-btn__badge" id="favCount">0</span></button>
+                <button class="icon-btn" id="cartBtn" aria-label="Корзина"><i class="fa-solid fa-bag-shopping"></i><span class="icon-btn__badge" id="cartCount">0</span></button>
+                <div class="burger" id="burger"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="hero">
+            <div class="hero__bg-shape"></div>
+            <div class="container hero__inner">
+                <div class="hero__content">
+                    <div class="hero__subtitle"><i class="fa-solid fa-truck-fast"></i> Доставка за 40 минут по Кушнаренково</div>
+                    <h1 class="hero__title">Свежие цветы и <em>авторские букеты</em> с душой</h1>
+                    <p class="hero__description">Создаем неповторимые композиции с бесплатной дизайнерской открыткой и бережной доставкой в аквабоксе. Свежие поставки 3 раза в неделю.</p>
+                    <div class="hero__buttons">
+                        <a href="#catalog" class="btn btn-primary">Перейти в каталог <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="#constructor" class="btn btn-secondary">Собрать свой букет</a>
+                    </div>
+                </div>
+                <div class="hero__image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1000&q=80" alt="Авторский букет" class="hero__image-main" onerror="this.src='https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1000&q=80'">
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="quiz">
+            <div class="container">
+                <div class="quiz reveal">
+                    <div class="quiz__header">
+                        <h2 class="section-title">Подбор идеального букета <span>за 30 секунд</span></h2>
+                        <p>Ответьте на 4 вопроса и получите подборку со скидкой 10%</p>
+                    </div>
+                    <div class="quiz__progress-bar"><div class="quiz__progress-fill" id="quizProgress"></div></div>
+
+                    <div class="quiz__step active" data-step="1">
+                        <h3 class="quiz__question">Кому предназначается букет?</h3>
+                        <div class="quiz__options">
+                            <div class="quiz__option"><input type="radio" name="q1" id="q1_1" value="love"><label for="q1_1"><i class="fa-solid fa-heart"></i><span>Любимой</span></label></div>
+                            <div class="quiz__option"><input type="radio" name="q1" id="q1_2" value="mom"><label for="q1_2"><i class="fa-solid fa-person-dress"></i><span>Маме</span></label></div>
+                            <div class="quiz__option"><input type="radio" name="q1" id="q1_3" value="colleague"><label for="q1_3"><i class="fa-solid fa-briefcase"></i><span>Коллеге</span></label></div>
+                            <div class="quiz__option"><input type="radio" name="q1" id="q1_4" value="birthday"><label for="q1_4"><i class="fa-solid fa-cake-candles"></i><span>На день рождения</span></label></div>
+                        </div>
+                    </div>
+
+                    <div class="quiz__step" data-step="2">
+                        <h3 class="quiz__question">Какой повод для подарка?</h3>
+                        <div class="quiz__options">
+                            <div class="quiz__option"><input type="radio" name="q2" id="q2_1" value="date"><label for="q2_1"><i class="fa-solid fa-wine-glass"></i><span>Свидание</span></label></div>
+                            <div class="quiz__option"><input type="radio" name="q2" id="q2_2" value="holiday"><label for="q2_2"><i class="fa-solid fa-calendar-star"></i><span>Праздник</span></label></div>
+                            <div class="quiz__option"><input type="radio" name="q2" id="q2_3" value="sorry"><label for="q2_3"><i class="fa-solid fa-hand-holding-heart"></i><span>Извинение</span></label></div>
+                            <div class="quiz__option"><input type="radio" name="q2" id="q2_4" value="no_reason"><label for="q2_4"><i class="fa-solid fa-sun"></i><span>Без повода</span></label></div>
+                        </div>
+                    </div>
+
+                    <div class="quiz__step" data-step="3">
+                        <h3 class="quiz__question">Предпочитаемая цветовая гамма?</h3>
+                        <div class="quiz__options">
+                            <div class="quiz__option"><input type="radio" name="q3" id="q3_1" value="pastel"><label for="q3_1"><i class="fa-solid fa-palette" style="color: #E8D5C4;"></i><span>Нежная пастель</span></label></div>
+                            <div class="quiz__option"><input type="radio" name="q3" id="q3_2" value="bright"><label for="q3_2"><i class="fa-solid fa-palette" style="color: #D99B9E;"></i><span>Яркий микс</span></label></div>
+                            <div class="quiz__option"><input type="radio" name="q3" id="q3_3" value="red"><label for="q3_3"><i class="fa-solid fa-palette" style="color: #C23B22;"></i><span>Классический красный</span></label></div>
+                            <div class="quiz__option"><input type="radio" name="q3" id="q3_4" value="white"><label for="q3_4"><i class="fa-solid fa-palette" style="color: #F5F5F5;"></i><span>Белая эстетика</span></label></div>
+                        </div>
+                    </div>
+
+                    <div class="quiz__step" data-step="4">
+                        <h3 class="quiz__question">Комфортный бюджет?</h3>
+                        <div class="quiz__options">
+                            <div class="quiz__option"><input type="radio" name="q4" id="q4_1" value="1500"><label for="q4_1"><span>До 1 500 ₽</span></label></div>
+                            <div class="quiz__option"><input type="radio" name="q4" id="q4_2" value="3000"><label for="q4_2"><span>1 500 – 3 000 ₽</span></label></div>
+                            <div class="quiz__option"><input type="radio" name="q4" id="q4_3" value="5000"><label for="q4_3"><span>3 000 – 5 000 ₽</span></label></div>
+                            <div class="quiz__option"><input type="radio" name="q4" id="q4_4" value="5000+"><label for="q4_4"><span>От 5 000 ₽</span></label></div>
+                        </div>
+                    </div>
+
+                    <div class="quiz__result" id="quizResult">
+                        <h3 class="quiz__question">Мы подобрали для вас идеальные варианты!</h3>
+                        <p>Специальная скидка 10% уже применена к этим букетам</p>
+                        <div class="quiz__result-grid" id="quizResultsGrid"></div>
+                        <button class="btn btn-primary" onclick="document.getElementById('catalog').scrollIntoView({behavior: 'smooth'})">Посмотреть весь каталог</button>
+                    </div>
+
+                    <div class="quiz__navigation" id="quizNav">
+                        <button class="btn btn-secondary" id="quizPrev" style="display: none;">Назад</button>
+                        <button class="btn btn-primary" id="quizNext">Далее</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="catalog">
+            <div class="container">
+                <h2 class="section-title reveal">Наши <span>цветочные композиции</span></h2>
+                <div class="catalog__controls reveal">
+                    <div class="catalog__filters">
+                        <button class="filter-btn active" data-filter="all">Все</button>
+                        <button class="filter-btn" data-filter="author">Авторские</button>
+                        <button class="filter-btn" data-filter="mono">Монобукеты</button>
+                        <button class="filter-btn" data-filter="box">В коробках</button>
+                        <button class="filter-btn" data-filter="balls">Гелиевые шары</button>
+                        <button class="filter-btn" data-filter="dry">Сухоцветы</button>
+                    </div>
+                    <div class="catalog__search-sort">
+                        <div class="search-input"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="Поиск..." id="searchInput"></div>
+                        <select class="sort-select" id="sortSelect">
+                            <option value="popular">По популярности</option>
+                            <option value="cheap">Сначала дешевле</option>
+                            <option value="expensive">Сначала дороже</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Контейнер для отрисовки каталога -->
+                <div class="catalog__grid" id="catalogGrid"></div>
+            </div>
+        </section>
+
+        <section class="section" id="constructor">
+            <div class="container">
+                <h2 class="section-title reveal">Соберите <span>свой идеальный букет</span></h2>
+                <div class="constructor reveal">
+                    <div class="constructor__grid">
+                        <div class="constructor__options">
+                            <div class="constructor__group">
+                                <h3 class="constructor__group-title"><i class="fa-solid fa-seedling"></i> Выберите цветы</h3>
+                                <div class="constructor__items" id="constructorFlowers">
+                                    <div class="constructor__item" data-flower="rose" data-price="150">
+                                        <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=200&q=80" alt="Розы" onerror="this.src='https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1000&q=80'">
+                                        <div class="constructor__item-name">Розы</div>
+                                        <div class="constructor__item-price">150 ₽/шт</div>
+                                        <div class="counter"><button class="counter-btn minus">-</button><span class="counter-value">0</span><button class="counter-btn plus">+</button></div>
+                                    </div>
+                                    <div class="constructor__item" data-flower="eustoma" data-price="120">
+                                        <img src="https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=200&q=80" alt="Эустома" onerror="this.src='https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1000&q=80'">
+                                        <div class="constructor__item-name">Эустома</div>
+                                        <div class="constructor__item-price">120 ₽/шт</div>
+                                        <div class="counter"><button class="counter-btn minus">-</button><span class="counter-value">0</span><button class="counter-btn plus">+</button></div>
+                                    </div>
+                                    <div class="constructor__item" data-flower="gypsophila" data-price="80">
+                                        <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=200&q=80" alt="Гипсофила" onerror="this.src='https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1000&q=80'">
+                                        <div class="constructor__item-name">Гипсофила</div>
+                                        <div class="constructor__item-price">80 ₽/шт</div>
+                                        <div class="counter"><button class="counter-btn minus">-</button><span class="counter-value">0</span><button class="counter-btn plus">+</button></div>
+                                    </div>
+                                    <div class="constructor__item" data-flower="chrysanthemum" data-price="100">
+                                        <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=200&q=80" alt="Хризантема" onerror="this.src='https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1000&q=80'">
+                                        <div class="constructor__item-name">Хризантема</div>
+                                        <div class="constructor__item-price">100 ₽/шт</div>
+                                        <div class="counter"><button class="counter-btn minus">-</button><span class="counter-value">0</span><button class="counter-btn plus">+</button></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="constructor__group">
+                                <h3 class="constructor__group-title"><i class="fa-solid fa-box-open"></i> Тип упаковки</h3>
+                                <div class="constructor__items">
+                                    <div class="constructor__item active" data-pack="korean" data-price="300" style="cursor:pointer;">
+                                        <div class="constructor__item-name">Матовая корейская</div>
+                                        <div class="constructor__item-price">+300 ₽</div>
+                                    </div>
+                                    <div class="constructor__item" data-pack="kraft" data-price="200" style="cursor:pointer;">
+                                        <div class="constructor__item-name">Крафт-бумага</div>
+                                        <div class="constructor__item-price">+200 ₽</div>
+                                    </div>
+                                    <div class="constructor__item" data-pack="box" data-price="500" style="cursor:pointer;">
+                                        <div class="constructor__item-name">Шляпная коробка</div>
+                                        <div class="constructor__item-price">+500 ₽</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="constructor__summary">
+                            <h3 class="constructor__summary-title">Ваш букет</h3>
+                            <div class="summary__row"><span>Цветы:</span><span id="summaryFlowers">0 ₽</span></div>
+                            <div class="summary__row"><span>Упаковка:</span><span id="summaryPackaging">300 ₽</span></div>
+                            <div class="summary__row total"><span>Итого:</span><span id="summaryTotal">300 ₽</span></div>
+                            <button class="btn btn-primary" id="addConstructorToCart" disabled>Выберите хотя бы 1 цветок</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="how-we-work">
+            <div class="container">
+                <h2 class="section-title reveal">Наша <span>команда</span></h2>
+                <div class="team__grid reveal">
+                    <div class="team-card">
+                        <div class="team-card__avatar">
+                            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#F3EFEA"/><text x="50" y="65" font-family="'Cormorant Garamond', serif" font-size="48" font-weight="700" fill="#4A6B57" text-anchor="middle">З</text></svg>
+                        </div>
+                        <div class="team-card__info">
+                            <h4>Зульфия</h4>
+                            <div class="team-card__role">Старший флорист</div>
+                            <p class="team-card__quote">«Я лично проверяю каждую поставку три раза в неделю. Только самые стойкие и свежие бутоны попадают к нашим клиентам.»</p>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-card__avatar">
+                            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#F3EFEA"/><text x="50" y="65" font-family="'Cormorant Garamond', serif" font-size="48" font-weight="700" fill="#4A6B57" text-anchor="middle">Г</text></svg>
+                        </div>
+                        <div class="team-card__info">
+                            <h4>Гульнур</h4>
+                            <div class="team-card__role">Флорист-дизайнер</div>
+                            <p class="team-card__quote">«Для меня каждый букет — это история. Я добавляю бесплатную открытку с вашими словами, чтобы сделать момент особенным.»</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="delivery">
+            <div class="container">
+                <div class="delivery-calc reveal">
+                    <h2 class="section-title">Рассчитать стоимость <span>доставки</span></h2>
+                    <p style="margin-bottom: 32px;">При заказе от 2500 ₽ доставка по центру с. Кушнаренково — бесплатно!</p>
+                    <div class="calc__select-wrapper">
+                        <select id="deliveryLocation">
+                            <option value="" disabled selected>Выберите населённый пункт</option>
+                            <option value="center" data-price="0">с. Кушнаренково (центр) — Бесплатно от 2500 ₽</option>
+                            <option value="outskirts" data-price="200">с. Кушнаренково (окраины) — 200 ₽</option>
+                            <option value="sharipovo" data-price="300">д. Шарипово — 300 ₽</option>
+                            <option value="karacha" data-price="350">д. Карача-Елга — 350 ₽</option>
+                            <option value="tukmakly" data-price="400">д. Старые Тукмаклы — 400 ₽</option>
+                            <option value="pervushino" data-price="400">д. Первушино — 400 ₽</option>
+                            <option value="taraber" data-price="450">д. Тарабердино — 450 ₽</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="calc__result" id="calcResult">
+                        <div class="calc__result-price" id="calcPrice">0 ₽</div>
+                        <p class="calc__result-note" id="calcNote"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="reviews">
+            <div class="container">
+                <h2 class="section-title reveal">Частые <span>вопросы</span></h2>
+                <div class="faq__list reveal">
+                    <div class="faq__item"><button class="faq__question">Как продлить жизнь букету?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__answer"><p>Подрежьте стебли на 1-2 см под углом 45 градусов. Меняйте воду каждые 2 дня и добавляйте корм для цветов.</p></div></div>
+                    <div class="faq__item"><button class="faq__question">Можно ли доставить букет анонимно?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__answer"><p>Да! При оформлении заказа укажите это в комментарии. Курьер вручит букет, не называя имени отправителя.</p></div></div>
+                    <div class="faq__item"><button class="faq__question">Как можно оплатить заказ?<i class="fa-solid fa-chevron-down"></i></button><div class="faq__answer"><p>Мы принимаем наличные курьеру, переводы на карту (Сбербанк, Тинькофф), а также оплату через СБП.</p></div></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contacts">
+        <div class="container">
+            <div class="footer__grid">
+                <div>
+                    <div class="footer__logo"><i class="fa-solid fa-spa"></i> Дом Цветов</div>
+                    <p class="footer__desc">Свежие цветы, авторские букеты и гелиевые шары с доставкой по Кушнаренково и району за 40 минут.</p>
+                    <div class="footer__socials">
+                        <a href="https://wa.me/79991330800" target="_blank" class="social-link" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="https://t.me/+79991330800" target="_blank" class="social-link" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer__title">Навигация</h4>
+                    <div class="footer__links">
+                        <a href="#catalog">Каталог букетов</a>
+                        <a href="#constructor">Конструктор</a>
+                        <a href="#delivery">Условия доставки</a>
+                        <a href="#reviews">Отзывы клиентов</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer__title">Наши филиалы</h4>
+                    <div class="branch-tabs">
+                        <button class="branch-tab active" data-branch="1">Юрьева, 12А</button>
+                        <button class="branch-tab" data-branch="2">Прогрессовская, 2а</button>
+                    </div>
+                    <div class="branch-info active" id="branch1">
+                        <div class="branch-info__row"><i class="fa-solid fa-location-dot"></i><span>с. Кушнаренково, ул. Юрьева, 12А</span></div>
+                        <div class="branch-info__row"><i class="fa-regular fa-clock"></i><span>Круглосуточно, 24/7</span></div>
+                        <div class="branch-info__row"><i class="fa-solid fa-phone"></i><span>+7 (999) 133-08-00</span></div>
+                    </div>
+                    <div class="branch-info" id="branch2">
+                        <div class="branch-info__row"><i class="fa-solid fa-location-dot"></i><span>с. Кушнаренково, 2-й пер. Прогрессовской, 2а к1</span></div>
+                        <div class="branch-info__row"><i class="fa-regular fa-clock"></i><span>Ежедневно с 10:00 до 22:00</span></div>
+                        <div class="branch-info__row"><i class="fa-solid fa-phone"></i><span>+7 (999) 133-08-00</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <span>© 2026 Дом Цветов. Все права защищены.</span>
+                <span>Сделано с любовью в Кушнаренково</span>
+            </div>
+        </div>
+    </footer>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer__header">
+            <h3 class="cart-drawer__title">Ваша корзина</h3>
+            <button class="cart-drawer__close" id="closeCart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-drawer__body" id="cartBody">
+            <div style="text-align: center; padding: 40px 0; color: var(--text-secondary);">
+                <i class="fa-solid fa-basket-shopping" style="font-size: 3rem; margin-bottom: 16px; opacity: 0.3;"></i>
+                <p>Корзина пуста</p>
+                <a href="#catalog" class="btn btn-primary" style="margin-top: 16px;" onclick="closeCart()">Перейти в каталог</a>
+            </div>
+        </div>
+        <div class="cart-drawer__footer">
+            <textarea class="cart-note" id="cartNote" placeholder="Текст для бесплатной открытки..." rows="3"></textarea>
+            <div class="cart-total"><span>Итого:</span><span id="cartTotalSum">0 ₽</span></div>
+            <button class="btn btn-primary" style="width: 100%;" id="openCheckoutModal">Оформить заказ</button>
+        </div>
+    </div>
+
+    <div class="modal" id="checkoutModal">
+        <button class="modal__close" id="closeCheckoutModal"><i class="fa-solid fa-xmark"></i></button>
+        <h3 class="modal__title">Оформление заказа</h3>
+        <form id="checkoutForm">
+            <div class="form-row">
+                <div class="form-group"><label>Ваше имя</label><input type="text" id="checkoutName" required placeholder="Иван"></div>
+                <div class="form-group"><label>Телефон</label><input type="tel" id="checkoutPhone" required placeholder="+7 (999) 000-00-00"></div>
+            </div>
+            <div class="form-group">
+                <label>Способ получения</label>
+                <div class="checkout-methods">
+                    <div class="checkout-method active" data-method="delivery"><i class="fa-solid fa-truck"></i><span>Доставка</span></div>
+                    <div class="checkout-method" data-method="pickup"><i class="fa-solid fa-store"></i><span>Самовывоз</span></div>
+                </div>
+            </div>
+            <div class="form-group" id="deliveryAddressGroup">
+                <label>Адрес доставки / Населённый пункт</label>
+                <input type="text" id="checkoutAddress" placeholder="с. Кушнаренково, ул. Примерная, д. 1">
+            </div>
+            <div class="form-group">
+                <label>Время доставки</label>
+                <select id="checkoutTime">
+                    <option>Как можно скорее (40 мин)</option>
+                    <option>Сегодня, 14:00 - 16:00</option>
+                    <option>Сегодня, 16:00 - 18:00</option>
+                    <option>Завтра, 10:00 - 12:00</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Текст для открытки</label>
+                <textarea id="checkoutCardText" rows="3" placeholder="С любовью, твой..."></textarea>
+            </div>
+            <div class="cart-total" style="margin: 24px 0;"><span>К оплате:</span><span id="checkoutTotalSum">0 ₽</span></div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 12px;">Подтвердить заказ</button>
+            <div style="display: flex; gap: 12px;">
+                <a href="#" id="waCheckoutBtn" target="_blank" class="btn btn-secondary" style="flex: 1; background: #25D366; color: white; border: none;"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                <a href="#" id="tgCheckoutBtn" target="_blank" class="btn btn-secondary" style="flex: 1; background: #0088cc; color: white; border: none;"><i class="fa-brands fa-telegram"></i> Telegram</a>
+            </div>
+        </form>
+    </div>
+
+    <a href="https://wa.me/79991330800" target="_blank" class="floating-contact" aria-label="Написать в WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+    <!-- ПОЛНОСТЬЮ РАБОЧИЙ JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. БЕЗОПАСНОЕ ХРАНИЛИЩЕ (для Android file:// и Acode)
+            const MemoryStorage = { data: {} };
+            const safeStorage = {
+                getItem: (key) => {
+                    try { return localStorage.getItem(key); } 
+                    catch (e) { return MemoryStorage.data[key] || null; }
+                },
+                setItem: (key, value) => {
+                    try { localStorage.setItem(key, value); } 
+                    catch (e) { MemoryStorage.data[key] = value; }
+                }
+            };
+
+            // 2. ДАННЫЕ КАТАЛОГА (12 товаров)
+            const products = [
+                { id: 1, name: "Авторский букет «Нежность»", category: "author", basePrice: 2500, sizes: { S: 2500, M: 3500, L: 4500 }, image: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80", badge: "hit", desc: "Пионы, эустома, матиола" },
+                { id: 2, name: "Букет «Страсть»", category: "mono", basePrice: 3000, sizes: { S: 3000, M: 4200, L: 5500 }, image: "https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=800&q=80", badge: "new", desc: "15, 25 или 35 красных роз" },
+                { id: 3, name: "Пионы в шляпной коробке", category: "box", basePrice: 4000, sizes: { S: 4000, M: 5500, L: 7000 }, image: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80", badge: "hit", desc: "Стильная композиция в черной коробке" },
+                { id: 4, name: "Корзина с хризантемами", category: "box", basePrice: 2800, sizes: { S: 2800, M: 3800, L: 4800 }, image: "https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=800&q=80", badge: "", desc: "Объемная корзина с кустовыми хризантемами" },
+                { id: 5, name: "Набор шаров «С Днем Рождения»", category: "balls", basePrice: 1500, sizes: { S: 1500, M: 2200, L: 3000 }, image: "https://images.unsplash.com/photo-1530103862676-de3c9a59aa38?auto=format&fit=crop&w=800&q=80", badge: "sale", desc: "10 гелиевых шаров под потолок" },
+                { id: 6, name: "Гелиевый шар с цветами", category: "balls", basePrice: 1200, sizes: { S: 1200, M: 1200, L: 1200 }, image: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=800&q=80", badge: "", desc: "Прозрачный шар с розами внутри" },
+                { id: 7, name: "Сухоцветы «Лаванда»", category: "dry", basePrice: 1800, sizes: { S: 1800, M: 2500, L: 3200 }, image: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80", badge: "", desc: "Букет из натуральной лаванды" },
+                { id: 8, name: "Подарочный набор «Сладкий сон»", category: "dry", basePrice: 2200, sizes: { S: 2200, M: 2200, L: 2200 }, image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80", badge: "hit", desc: "Корзина с цветами и конфетами" },
+                { id: 9, name: "Авторский букет «Прованс»", category: "author", basePrice: 3200, sizes: { S: 3200, M: 4500, L: 5800 }, image: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80", badge: "new", desc: "Лаванда, розы, эвкалипт в крафте" },
+                { id: 10, name: "Монобукет из эустомы", category: "mono", basePrice: 2100, sizes: { S: 2100, M: 2900, L: 3700 }, image: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=800&q=80", badge: "", desc: "Нежные белые или розовые цветы" },
+                { id: 11, name: "Розы в шляпной коробке", category: "box", basePrice: 3500, sizes: { S: 3500, M: 4800, L: 6000 }, image: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80", badge: "sale", desc: "Классика в современном исполнении" },
+                { id: 12, name: "Набор шаров «Love»", category: "balls", basePrice: 1800, sizes: { S: 1800, M: 2500, L: 3500 }, image: "https://images.unsplash.com/photo-1530103862676-de3c9a59aa38?auto=format&fit=crop&w=800&q=80", badge: "", desc: "Шары с надписью Love и сердечками" }
+            ];
+
+            let cart = JSON.parse(safeStorage.getItem('flowerCart')) || [];
+            let currentSize = {};
+            let currentFilter = 'all';
+            let currentSort = 'popular';
+            let searchQuery = '';
+            let deliveryPrice = 0;
+            let deliveryLocationName = '';
+
+            products.forEach(p => currentSize[p.id] = 'M');
+
+            // 3. ОТРИСОВКА КАТАЛОГА
+            function renderCatalog() {
+                const grid = document.getElementById('catalogGrid');
+                let filtered = products.filter(p => currentFilter === 'all' || p.category === currentFilter);
+                
+                if (searchQuery) {
+                    const q = searchQuery.toLowerCase();
+                    filtered = filtered.filter(p => p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+                }
+
+                if (currentSort === 'cheap') filtered.sort((a, b) => a.sizes[currentSize[a.id]] - b.sizes[currentSize[b.id]]);
+                else if (currentSort === 'expensive') filtered.sort((a, b) => b.sizes[currentSize[b.id]] - a.sizes[currentSize[a.id]]);
+
+                grid.innerHTML = filtered.map(p => {
+                    const price = p.sizes[currentSize[p.id]];
+                    const badgeHtml = p.badge ? `<span class="badge badge--${p.badge}">${p.badge === 'hit' ? 'Хит' : p.badge === 'new' ? 'Новинка' : '-15%'}</span>` : '';
+                    return `
+                    <div class="product-card reveal visible">
+                        <div class="product-card__image-wrapper">
+                            <img src="${p.image}" alt="${p.name}" class="product-card__image" onerror="this.src='https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1000&q=80'">
+                            <div class="product-card__badges">${badgeHtml}</div>
+                        </div>
+                        <div class="product-card__content">
+                            <div class="product-card__category">${p.category === 'author' ? 'Авторский' : p.category === 'mono' ? 'Монобукет' : p.category === 'box' ? 'В коробке' : p.category === 'balls' ? 'Шары' : 'Сухоцветы'}</div>
+                            <h3 class="product-card__title">${p.name}</h3>
+                            <p class="product-card__description">${p.desc}</p>
+                            <div class="product-card__sizes">
+                                ${Object.keys(p.sizes).map(size => `
+                                    <button class="size-btn ${currentSize[p.id] === size ? 'active' : ''}" onclick="changeSize(${p.id}, '${size}')">${size}</button>
+                                `).join('')}
+                            </div>
+                            <div class="product-card__footer">
+                                <div class="product-card__price" id="price-${p.id}">${price} ₽</div>
+                                <button class="add-to-cart-btn" onclick="addToCart(${p.id})"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            window.changeSize = (id, size) => {
+                currentSize[id] = size;
+                renderCatalog();
+            };
+
+            window.addToCart = (id) => {
+                const product = products.find(p => p.id === id);
+                const size = currentSize[id];
+                const price = product.sizes[size];
+                const existing = cart.find(item => item.id === id && item.size === size);
+                
+                if (existing) existing.qty++;
+                else cart.push({ id, name: product.name, size, price, qty: 1, image: product.image });
+                
+                saveCart();
+                updateCartUI();
+                openCart();
+            };
+
+            function saveCart() {
+                safeStorage.setItem('flowerCart', JSON.stringify(cart));
+            }
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.dataset.filter;
+                    renderCatalog();
+                });
+            });
+
+            document.getElementById('sortSelect').addEventListener('change', (e) => {
+                currentSort = e.target.value;
+                renderCatalog();
+            });
+
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderCatalog();
+            });
+
+            // 4. ЛОГИКА КВИЗА
+            let quizStep = 1;
+            const quizSteps = document.querySelectorAll('.quiz__step');
+            const quizProgress = document.getElementById('quizProgress');
+            const quizNav = document.getElementById('quizNav');
+            const quizResult = document.getElementById('quizResult');
+
+            document.getElementById('quizNext').addEventListener('click', () => {
+                if (quizStep < 4) {
+                    quizStep++;
+                    updateQuizUI();
+                } else {
+                    showQuizResults();
+                }
+            });
+
+            document.getElementById('quizPrev').addEventListener('click', () => {
+                if (quizStep > 1) {
+                    quizStep--;
+                    updateQuizUI();
+                }
+            });
+
+            function updateQuizUI() {
+                quizSteps.forEach(step => step.classList.remove('active'));
+                document.querySelector(`.quiz__step[data-step="${quizStep}"]`).classList.add('active');
+                quizProgress.style.width = `${quizStep * 25}%`;
+                document.getElementById('quizPrev').style.display = quizStep === 1 ? 'none' : 'inline-flex';
+                document.getElementById('quizNext').textContent = quizStep === 4 ? 'Показать результаты' : 'Далее';
+            }
+
+            function showQuizResults() {
+                quizSteps.forEach(step => step.classList.remove('active'));
+                quizNav.style.display = 'none';
+                quizProgress.style.width = '100%';
+                quizResult.classList.add('active');
+
+                const budget = document.querySelector('input[name="q4"]:checked')?.value || '3000';
+                let maxPrice = budget === '1500' ? 1500 : budget === '3000' ? 3000 : budget === '5000' ? 5000 : 10000;
+                
+                const matches = products.filter(p => p.basePrice <= maxPrice).slice(0, 3);
+                const grid = document.getElementById('quizResultsGrid');
+                
+                grid.innerHTML = matches.map(p => `
+                    <div class="product-card" style="box-shadow: var(--shadow-medium);">
+                        <div class="product-card__image-wrapper" style="padding-top: 100%;">
+                            <img src="${p.image}" class="product-card__image" onerror="this.src='https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1000&q=80'">
+                            <div class="product-card__badges"><span class="badge badge--sale">-10%</span></div>
+                        </div>
+                        <div class="product-card__content">
+                            <h3 class="product-card__title">${p.name}</h3>
+                            <div class="product-card__footer">
+                                <div class="product-card__price" style="color: var(--accent-secondary);">${Math.round(p.basePrice * 0.9)} ₽</div>
+                                <button class="add-to-cart-btn" onclick="addToCart(${p.id})"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // 5. КОНСТРУКТОР БУКЕТА
+            const constructorState = { flowers: {}, packaging: 'korean', packagingPrice: 300 };
+            
+            document.querySelectorAll('#constructorFlowers .constructor__item').forEach(item => {
+                const flower = item.dataset.flower;
+                const price = parseInt(item.dataset.price);
+                constructorState.flowers[flower] = { qty: 0, price };
+                
+                item.querySelector('.plus').addEventListener('click', () => {
+                    constructorState.flowers[flower].qty++;
+                    item.querySelector('.counter-value').textContent = constructorState.flowers[flower].qty;
+                    item.classList.add('active');
+                    updateConstructor();
+                });
+                
+                item.querySelector('.minus').addEventListener('click', () => {
+                    if (constructorState.flowers[flower].qty > 0) {
+                        constructorState.flowers[flower].qty--;
+                        item.querySelector('.counter-value').textContent = constructorState.flowers[flower].qty;
+                        if (constructorState.flowers[flower].qty === 0) item.classList.remove('active');
+                        updateConstructor();
+                    }
+                });
+            });
+
+            document.querySelectorAll('.constructor__group:nth-child(2) .constructor__item').forEach(item => {
+                item.addEventListener('click', () => {
+                    document.querySelectorAll('.constructor__group:nth-child(2) .constructor__item').forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                    constructorState.packaging = item.dataset.pack;
+                    constructorState.packagingPrice = parseInt(item.dataset.price);
+                    updateConstructor();
+                });
+            });
+
+            function updateConstructor() {
+                let flowerCost = 0;
+                let totalFlowers = 0;
+                
+                for (const [key, val] of Object.entries(constructorState.flowers)) {
+                    if (val.qty > 0) {
+                        flowerCost += val.qty * val.price;
+                        totalFlowers += val.qty;
+                    }
+                }
+
+                const total = flowerCost + constructorState.packagingPrice;
+                
+                document.getElementById('summaryFlowers').textContent = `${flowerCost} ₽`;
+                document.getElementById('summaryPackaging').textContent = `${constructorState.packagingPrice} ₽`;
+                document.getElementById('summaryTotal').textContent = `${total} ₽`;
+
+                const btn = document.getElementById('addConstructorToCart');
+                if (totalFlowers === 0) {
+                    btn.disabled = true;
+                    btn.textContent = 'Выберите хотя бы 1 цветок';
+                } else {
+                    btn.disabled = false;
+                    btn.textContent = 'Добавить в корзину';
+                    btn.onclick = () => {
+                        const namesMap = { rose: 'Розы', eustoma: 'Эустома', gypsophila: 'Гипсофила', chrysanthemum: 'Хризантема' };
+                        const packNames = { korean: 'Матовая корейская', kraft: 'Крафт-бумага', box: 'Шляпная коробка' };
+                        
+                        let flowerNames = [];
+                        for (const [key, val] of Object.entries(constructorState.flowers)) {
+                            if (val.qty > 0) flowerNames.push(`${namesMap[key]} ${val.qty} шт`);
+                        }
+                        
+                        const customName = `Авторский микс: ${flowerNames.join(', ')}, ${packNames[constructorState.packaging]}`;
+                        
+                        cart.push({
+                            id: 'custom-' + Date.now(),
+                            name: customName,
+                            size: 'Уникальный',
+                            price: total,
+                            qty: 1,
+                            image: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=200&q=80'
+                        });
+                        saveCart();
+                        updateCartUI();
+                        openCart();
+                    };
+                }
+            }
+
+            // 6. КОРЗИНА И ОФОРМЛЕНИЕ
+            function updateCartUI() {
+                const cartBody = document.getElementById('cartBody');
+                const countBadge = document.getElementById('cartCount');
+                const totalSumEl = document.getElementById('cartTotalSum');
+                const checkoutTotalEl = document.getElementById('checkoutTotalSum');
+
+                const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+                countBadge.textContent = totalQty;
+                countBadge.classList.toggle('visible', totalQty > 0);
+
+                if (cart.length === 0) {
+                    cartBody.innerHTML = `<div style="text-align: center; padding: 40px 0; color: var(--text-secondary);"><i class="fa-solid fa-basket-shopping" style="font-size: 3rem; margin-bottom: 16px; opacity: 0.3;"></i><p>Корзина пуста</p><a href="#catalog" class="btn btn-primary" style="margin-top: 16px;" onclick="closeCart()">Перейти в каталог</a></div>`;
+                } else {
+                    cartBody.innerHTML = cart.map((item, index) => `
+                        <div class="cart-item">
+                            <img src="${item.image}" class="cart-item__image" onerror="this.src='https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1000&q=80'">
+                            <div class="cart-item__info">
+                                <div class="cart-item__title">${item.name}</div>
+                                <div class="cart-item__size">Размер: ${item.size}</div>
+                                <div class="cart-item__controls">
+                                    <div class="quantity-control">
+                                        <button class="quantity-btn" onclick="changeQty(${index}, -1)">-</button>
+                                        <span class="quantity-value">${item.qty}</span>
+                                        <button class="quantity-btn" onclick="changeQty(${index}, 1)">+</button>
+                                    </div>
+                                    <div class="cart-item__price">${item.price * item.qty} ₽</div>
+                                </div>
+                                <div class="cart-item__remove" onclick="removeFromCart(${index})"><i class="fa-solid fa-trash"></i> Удалить</div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+                const baseTotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+                const finalTotal = baseTotal + deliveryPrice;
+                
+                totalSumEl.textContent = `${finalTotal} ₽`;
+                if (checkoutTotalEl) checkoutTotalEl.textContent = `${finalTotal} ₽`;
+                
+                updateCheckoutLinks(finalTotal);
+            }
+
+            window.changeQty = (index, delta) => {
+                cart[index].qty += delta;
+                if (cart[index].qty <= 0) cart.splice(index, 1);
+                saveCart();
+                updateCartUI();
+            };
+
+            window.removeFromCart = (index) => {
+                cart.splice(index, 1);
+                saveCart();
+                updateCartUI();
+            };
+
+            function openCart() {
+                document.getElementById('cartDrawer').classList.add('active');
+                document.getElementById('overlay').classList.add('active');
+            }
+
+            function closeCart() {
+                document.getElementById('cartDrawer').classList.remove('active');
+                document.getElementById('overlay').classList.remove('active');
+            }
+
+            document.getElementById('cartBtn').addEventListener('click', openCart);
+            document.getElementById('closeCart').addEventListener('click', closeCart);
+            document.getElementById('overlay').addEventListener('click', () => {
+                closeCart();
+                document.getElementById('checkoutModal').classList.remove('active');
+            });
+
+            document.getElementById('deliveryLocation').addEventListener('change', (e) => {
+                const option = e.target.options[e.target.selectedIndex];
+                deliveryPrice = parseInt(option.dataset.price) || 0;
+                deliveryLocationName = option.text.split('—')[0].trim();
+                
+                const result = document.getElementById('calcResult');
+                result.classList.add('visible');
+                document.getElementById('calcPrice').textContent = deliveryPrice === 0 ? 'Бесплатно' : `${deliveryPrice} ₽`;
+                document.getElementById('calcNote').textContent = deliveryPrice === 0 ? 'При заказе от 2500 ₽ доставка бесплатная!' : 'Стоимость доставки в выбранный пункт';
+                
+                updateCartUI();
+            });
+
+            document.getElementById('openCheckoutModal').addEventListener('click', () => {
+                if (cart.length === 0) return;
+                closeCart();
+                document.getElementById('checkoutModal').classList.add('active');
+                document.getElementById('overlay').classList.add('active');
+                updateCartUI();
+            });
+
+            document.getElementById('closeCheckoutModal').addEventListener('click', () => {
+                document.getElementById('checkoutModal').classList.remove('active');
+                document.getElementById('overlay').classList.remove('active');
+            });
+
+            document.querySelectorAll('.checkout-method').forEach(method => {
+                method.addEventListener('click', () => {
+                    document.querySelectorAll('.checkout-method').forEach(m => m.classList.remove('active'));
+                    method.classList.add('active');
+                    document.getElementById('deliveryAddressGroup').style.display = method.dataset.method === 'delivery' ? 'block' : 'none';
+                    updateCheckoutLinks();
+                });
+            });
+
+            function updateCheckoutLinks(finalTotal) {
+                if (!finalTotal) {
+                    const baseTotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+                    finalTotal = baseTotal + deliveryPrice;
+                }
+                
+                const name = document.getElementById('checkoutName')?.value || 'Клиент';
+                const phone = document.getElementById('checkoutPhone')?.value || 'Не указан';
+                const address = document.getElementById('checkoutAddress')?.value || deliveryLocationName || 'Самовывоз';
+                const time = document.getElementById('checkoutTime')?.value || 'Как можно скорее';
+                const cardText = document.getElementById('checkoutCardText')?.value || document.getElementById('cartNote')?.value || 'Без текста';
+                const method = document.querySelector('.checkout-method.active')?.dataset.method === 'delivery' ? 'Доставка' : 'Самовывоз';
+
+                let msg = `Здравствуйте! Хочу оформить заказ:\n\n`;
+                cart.forEach(item => {
+                    msg += `🌸 ${item.name} (${item.size}) x${item.qty} = ${item.price * item.qty}₽\n`;
+                });
+                msg += `\n📦 Способ получения: ${method}`;
+                if (method === 'Доставка') msg += `\n📍 Адрес: ${address}`;
+                msg += `\n⏰ Время: ${time}`;
+                msg += `\n💌 Открытка: ${cardText}`;
+                msg += `\n💰 Итого к оплате: ${finalTotal} ₽`;
+                msg += `\n\nИмя: ${name}\nТелефон: ${phone}`;
+
+                const encoded = encodeURIComponent(msg);
+                document.getElementById('waCheckoutBtn').href = `https://wa.me/79991330800?text=${encoded}`;
+                document.getElementById('tgCheckoutBtn').href = `https://t.me/+79991330800`;
+            }
+
+            document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                document.getElementById('waCheckoutBtn').click();
+            });
+
+            // 7. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ UI
+            window.addEventListener('scroll', () => {
+                const header = document.getElementById('header');
+                if (window.scrollY > 50) header.classList.add('scrolled');
+                else header.classList.remove('scrolled');
+            });
+
+            document.getElementById('burger').addEventListener('click', () => {
+                document.getElementById('nav').classList.toggle('active');
+            });
+
+            document.querySelectorAll('.branch-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.branch-tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.branch-info').forEach(i => i.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById(`branch${tab.dataset.branch}`).classList.add('active');
+                });
+            });
+
+            document.querySelectorAll('.faq__question').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const item = btn.parentElement;
+                    const isActive = item.classList.contains('active');
+                    document.querySelectorAll('.faq__item').forEach(i => i.classList.remove('active'));
+                    if (!isActive) item.classList.add('active');
+                });
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Инициализация при загрузке
+            renderCatalog();
+            updateConstructor();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
